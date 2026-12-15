@@ -70,3 +70,18 @@ class ElectricityBillView(View):
             "rate": rate,
             "bill": electricity_bill,
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class DiscountView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        price = data.get("price")
+        discount_percentage = data.get("discount_percentage")
+        discount = (price * discount_percentage)/100
+        final_price = price - discount
+        return JsonResponse({
+            "price": price,
+            "discount_percentage": discount_percentage,
+            "discount_amount": discount,
+            "final_price": final_price
+        })

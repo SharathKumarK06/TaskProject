@@ -48,3 +48,13 @@ Accept: application/json
     "rate": 6
 }
 
+### Discount Calculator
+POST http://localhost:8000/discount/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "price": 150,
+    "discount_percentage": 3
+}
+
