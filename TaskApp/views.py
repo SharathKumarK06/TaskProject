@@ -98,3 +98,18 @@ class ProfitView(View):
             "selling_price": selling_price,
             "profit": profit
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class SalaryView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        basic_salary = data.get("basic_salary")
+        bonus = data.get("bonus")
+        deduction = data.get("deduction")
+        net_salary = basic_salary + bonus - deduction
+        return JsonResponse({
+            "basic_salary": basic_salary,
+            "bonus": bonus,
+            "deduction": deduction,
+            "net_salary": net_salary
+        })

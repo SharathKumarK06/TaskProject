@@ -67,3 +67,14 @@ Accept: application/json
     "cost_price": 150,
     "selling_price": 170
 }
+
+### Salary Calculator
+POST http://localhost:8000/salary/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "basic_salary": 30000,
+    "bonus": 5000,
+    "deduction": 2000
+}
