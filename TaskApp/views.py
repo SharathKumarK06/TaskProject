@@ -85,3 +85,16 @@ class DiscountView(View):
             "discount_amount": discount,
             "final_price": final_price
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class ProfitView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        cost_price = data.get("cost_price")
+        selling_price = data.get("selling_price")
+        profit = selling_price - cost_price
+        return JsonResponse({
+            "cost_price": cost_price,
+            "selling_price": selling_price,
+            "profit": profit
+        })

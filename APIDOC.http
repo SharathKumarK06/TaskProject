@@ -58,3 +58,12 @@ Accept: application/json
     "discount_percentage": 3
 }
 
+### Profit Calculator
+POST http://localhost:8000/profit/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "cost_price": 150,
+    "selling_price": 170
+}
