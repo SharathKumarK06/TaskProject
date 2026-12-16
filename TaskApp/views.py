@@ -185,3 +185,19 @@ class WorkSalaryView(View):
             "overtime_pay": overtime_pay,
             "total_salary": total_salary
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class AgeDetailsView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        age = data.get("age")
+        months = age * 12
+        weeks = age * 52
+        days = age * 365
+        return JsonResponse({
+            "age": age,
+            "months": months,
+            "weeks": weeks,
+            "days": days,
+        })
+

@@ -121,3 +121,12 @@ Accept: application/json
     "hourly_rate": 200,
     "overtime_rate": 300
 }
+
+### Age Details Calculator
+POST http://localhost:8000/age-details/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "age": 25
+}

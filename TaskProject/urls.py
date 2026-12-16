@@ -32,4 +32,5 @@ urlpatterns = [
     path('fuel-cost/', views.FuelCostCalculateView.as_view()),
     path('product-profit/', views.ProductProfitView.as_view()),
     path('work-salary/', views.WorkSalaryView.as_view()),
+    path('age-details/', views.AgeDetailsView.as_view()),
 ]
