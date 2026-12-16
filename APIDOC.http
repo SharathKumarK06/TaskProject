@@ -87,3 +87,15 @@ Accept: application/json
 {
     "hours": 3
 }
+
+### Fuel Cost Calculate
+POST http://localhost:8000/fuel-cost/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "distance": 300,
+    "mileage": 15,
+    "fuel_price": 105
+}
+
