@@ -80,7 +80,7 @@ Accept: application/json
 }
 
 ### Time Convert
-POST http://localhost:8000/time-convert/
+POST http://localhost:8000/time/
 Content-Type: application/json
 Accept: application/json
 
