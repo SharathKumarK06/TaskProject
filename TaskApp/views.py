@@ -144,3 +144,21 @@ class FuelCostCalculateView(View):
             "total_cost": total_cost
         })
 
+@method_decorator(csrf_exempt, name="dispatch")
+class ProductProfitView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        cost_price = data.get("cost_price")
+        selling_price = data.get("selling_price")
+        quantity = data.get("quantity")
+        total_cost = cost_price * quantity
+        total_sales = selling_price * quantity
+        profit = total_sales - total_cost
+        return JsonResponse({
+            "cost_price": cost_price,
+            "selling_price": selling_price,
+            "quantity": quantity,
+            "total_cost": total_cost,
+            "total_sales": total_sales,
+            "profit": profit
+        })
