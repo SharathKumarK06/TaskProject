@@ -78,3 +78,12 @@ Accept: application/json
     "bonus": 5000,
     "deduction": 2000
 }
+
+### Time Convert
+POST http://localhost:8000/time-convert/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "hours": 3
+}

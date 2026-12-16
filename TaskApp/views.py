@@ -113,3 +113,17 @@ class SalaryView(View):
             "deduction": deduction,
             "net_salary": net_salary
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class TimeConvertView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        hours = data.get("hours")
+        minutes = hours * 60
+        seconds = minutes * 60
+        return JsonResponse({
+            "hours": hours,
+            "minutes": minutes,
+            "seconds": seconds
+        })
+
