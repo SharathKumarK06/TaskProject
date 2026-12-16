@@ -110,3 +110,14 @@ Accept: application/json
     "quantity": 25
 }
 
+### Work Salary Calculate
+POST http://localhost:8000/work-salary/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "hours_worked": 180,
+    "regular_hours": 160,
+    "hourly_rate": 200,
+    "overtime_rate": 300
+}

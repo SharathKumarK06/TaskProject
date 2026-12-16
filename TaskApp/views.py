@@ -162,3 +162,26 @@ class ProductProfitView(View):
             "total_sales": total_sales,
             "profit": profit
         })
+
+@method_decorator(csrf_exempt, name="dispatch")
+class WorkSalaryView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        hours_worked = data.get("hours_worked")
+        regular_hours = data.get("regular_hours")
+        hourly_rate = data.get("hourly_rate")
+        overtime_rate = data.get("overtime_rate")
+        regular_pay = regular_hours * hourly_rate
+        overtime_hours = hours_worked - regular_hours
+        overtime_pay = overtime_hours * overtime_rate
+        total_salary = regular_pay + overtime_pay
+        return JsonResponse({
+            "hours_worked": hours_worked,
+            "regular_hours": regular_hours,
+            "hourly_rate": hourly_rate,
+            "overtime_rate": overtime_rate,
+            "regular_pay": regular_pay,
+            "overtime_hours": overtime_hours,
+            "overtime_pay": overtime_pay,
+            "total_salary": total_salary
+        })
